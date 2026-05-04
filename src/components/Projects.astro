@@ -1,0 +1,67 @@
+---
+const projects = [
+  {
+    title: "Project Alpha",
+    description: "A high-performance web application built with modern frameworks to solve complex business problems.",
+    tech: ["React", "Node.js", "MongoDB"],
+    link: "#"
+  },
+  {
+    title: "System Manager",
+    description: "An internal dashboard for monitoring server health, tracking logs, and automating deployments.",
+    tech: ["Vue", "Express", "Docker"],
+    link: "#"
+  },
+  {
+    title: "E-Commerce Platform",
+    description: "A fully responsive online store with real-time inventory tracking and secure payment processing.",
+    tech: ["Astro", "Tailwind", "Stripe"],
+    link: "#"
+  }
+];
+---
+<section id="projects" class="section container">
+  <h2 class="heading-lg animate-fade-in-up delay-1">Some Things I've Built</h2>
+  
+  <div class="projects-grid">
+    {projects.map((project, index) => (
+      <div class={`glass-card animate-fade-in-up delay-${(index % 3) + 1}`}>
+        <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-primary);">
+          {project.title}
+        </h3>
+        <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+          {project.description}
+        </p>
+        <div class="tech-stack">
+          {project.tech.map((item) => (
+            <span class="tech-tag">{item}</span>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+  
+  .tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  
+  .tech-tag {
+    font-size: 0.8rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 9999px;
+    background: rgba(59, 130, 246, 0.1);
+    color: var(--accent-color);
+    font-family: var(--font-heading);
+  }
+</style>

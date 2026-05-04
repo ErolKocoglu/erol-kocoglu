@@ -1,0 +1,17 @@
+dist/
+
+node_modules/
+
+.env
+.env.production
+
+# astro
+.astro/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
